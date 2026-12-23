@@ -9,4 +9,4 @@ Sitio informativo independiente en español contra la sextorsión: qué hacer, c
 
 ## Demostración académica
 
-`feria/` es un prototipo aparte con base de datos, solo para casos ficticios. No atiende denuncias reales. La subida de archivos está cerrada salvo cuando la administración la abre, y se cierra sola a los 60 minutos.
+`feria/` es un prototipo aparte con base de datos, solo para casos ficticios. No atiende denuncias reales. La recepción está cerrada salvo cuando la administración la abre, y se cierra sola a los 60 minutos.
