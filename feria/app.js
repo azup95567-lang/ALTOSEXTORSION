@@ -32,7 +32,7 @@ $('form').onsubmit=async e=>{e.preventDefault();if(busy)return;const m=$('minor'
 $('again').onclick=()=>{$('done').hidden=true;$('form').hidden=false};
 $('sf').onsubmit=async e=>{e.preventDefault();try{const c=(await rpc('demo_consultar',{p_folio:$('sq').value}))[0];$('sr').innerHTML=c?`<div class="box"><h2>${E(c.folio)}</h2><p style="margin-top:10px">Estado: <span class="pill ${E(c.estado)}">${E(c.estado)}</span></p><p>Registrado: ${when(c.creado)}</p></div>`:'<p class="err">No hay un caso con ese folio. Revisa las letras y los guiones.</p>'}catch(x){$('sr').innerHTML=`<p class="err">${E(x.message)}</p>`}};
 const when=d=>new Date(d).toLocaleString('es',{dateStyle:'short',timeStyle:'medium'});
-const V={denuncia:'den',seguimiento:'seg',panel:'adm',seguridad:'arq'};
+const V={denuncia:'den',seguimiento:'seg',panel:'adm'};
 const route=()=>{const h=V[location.hash.slice(1)]?location.hash.slice(1):'denuncia';for(const k in V)$(V[k]).hidden=k!==h;document.querySelectorAll('.tabs button').forEach(b=>b.dataset.v===h?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));clearInterval(timer);if(h==='panel'){mode();if(tok){load();timer=setInterval(load,4000)}}scrollTo(0,0)};
 document.querySelector('.tabs').onclick=e=>{if(e.target.dataset.v)location.hash=e.target.dataset.v};addEventListener('hashchange',route);
 const mode=()=>{$('login').hidden=!!tok;$('pan').hidden=!tok;$('tp').hidden=!tok;};
